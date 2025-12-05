@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"sync"
 )
 
@@ -25,6 +24,7 @@ func NewInvServices() *InvServices {
 func (s *InvServices) AddStock(productCode, productName string, qty int) error {
 	s.mtx.Lock()
 	defer s.mtx.Unlock()
+
 	// checking if any product_code already exists add quantity
 	for i := range s.Stock {
 		if s.Stock[i].Code == productCode {
@@ -44,6 +44,5 @@ func (s *InvServices) AddStock(productCode, productName string, qty int) error {
 }
 
 func (s *InvServices) FindAll() []Inventories {
-	fmt.Printf("data : %v\n", s.Stock)
 	return s.Stock
 }
